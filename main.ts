@@ -17,7 +17,13 @@ const drafts = [
   { text: "Sorry I'm late, my Uber driver was someone I ghosted in 2019 and he took the scenic route to talk about it.", note: "funny, but long and the ex angle is common" },
 ];
 
-const chosen = drafts[0].text;
+// Pass 2, after re-reading the brief: criterion 4 asks for "fresh and specific", so the vague "old"
+// becomes a year (17 years on, he has not let it go), and "still" turns a one-off into a character beat,
+// which makes the role reversal read as something that really happened (criterion 3) and lands harder.
+const revised =
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009 and he still made me do the parallel parking.";
+
+const chosen = revised;
 
 function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("excuse is only white space");
