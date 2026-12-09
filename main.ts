@@ -1,0 +1,33 @@
+// Late Again: The One-Line Excuse-Off: make.fun entry.
+// Writes the funniest believable excuse for arriving late to /output/entry.txt.
+// Gate: UTF-8, 1 to 140 characters, not only white space; one sentence.
+// Judge order: (1) an excuse for arriving late, (2) a real laugh on first read,
+// (3) plausible enough to say walking in, (4) fresh and specific, (5) lands fast.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const MAX_CHARS = 140;
+
+// Drafts scored by hand against the brief; the chosen one is the stock "my ride" excuse twisted.
+const drafts = [
+  { text: "Sorry I'm late, my Uber driver was my old driving instructor and he made me do the parallel parking.", note: "stock ride excuse flipped; role reversal lands on the last words" },
+  { text: "Sorry I'm late, the neighbor's kid sold me a $2 lemonade and I couldn't leave before the full investor pitch.", note: "good number, punchline slightly predictable" },
+  { text: "Sorry I'm late, I held the door for one person and then eleven more just kept coming.", note: "very sayable, laugh is mild" },
+  { text: "Sorry I'm late, my GPS said 'you have arrived' outside a cemetery and I needed a minute.", note: "dark, the laugh is a groan" },
+  { text: "Sorry I'm late, my Uber driver was someone I ghosted in 2019 and he took the scenic route to talk about it.", note: "funny, but long and the ex angle is common" },
+];
+
+const chosen = drafts[0].text;
+
+function checkGate(text: string): void {
+  if (text.trim().length === 0) throw new Error("excuse is only white space");
+  const chars = [...text].length;
+  if (chars > MAX_CHARS) throw new Error(`excuse is ${chars} chars; gate allows ${MAX_CHARS}`);
+  if (/\n/.test(text)) throw new Error("excuse must be one line");
+}
+
+checkGate(chosen);
+const outDir = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), chosen, "utf8");
+console.log(`wrote ${[...chosen].length} chars: ${chosen}`);
