@@ -32,7 +32,11 @@ const pass3 = [
 
 // Pick: variant 1. Two reversals in one breath (the passenger drives, then the passenger gets rated),
 // and rider ratings are real, so it holds up at second glance (criterion 3).
-const chosen = pass3[1];
+// Review (converged): "who made me drive" restores the instructor's authority over the passenger.
+const final =
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009, who made me drive the whole way and still gave me one star.";
+
+const chosen = final;
 
 function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("excuse is only white space");
