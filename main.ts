@@ -20,10 +20,19 @@ const drafts = [
 // Pass 2, after re-reading the brief: criterion 4 asks for "fresh and specific", so the vague "old"
 // becomes a year (17 years on, he has not let it go), and "still" turns a one-off into a character beat,
 // which makes the role reversal read as something that really happened (criterion 3) and lands harder.
-const revised =
-  "Sorry I'm late, my Uber driver was my driving instructor from 2009 and he still made me do the parallel parking.";
+// Pass 3, from review: "made me do the parallel parking" undersells the real joke (the passenger ends up
+// driving). Five variants that say it outright; all sayable walking in.
+const pass3 = [
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009 and he made me take the wheel to parallel park.",
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009, so I drove the whole way and he still gave me one star.",
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009, so I drove the whole way and still paid surge pricing.",
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009 and he pulled over halfway to make me drive the rest.",
+  "Sorry I'm late, my Uber driver was my driving instructor from 2009, so I ended up driving and he failed me at the drop-off.",
+];
 
-const chosen = revised;
+// Pick: variant 1. Two reversals in one breath (the passenger drives, then the passenger gets rated),
+// and rider ratings are real, so it holds up at second glance (criterion 3).
+const chosen = pass3[1];
 
 function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("excuse is only white space");
